@@ -1,47 +1,28 @@
-## Installation
+# OsuKDK
 
-### Gradle (Kotlin DSL)
+A Kotlin wrapper for the [osu! API v2](https://osu.ppy.sh/docs/index.html). It handles OAuth for you, returns typed models, and works from Kotlin (coroutines) and Java (blocking).
 
-This project needs to be used with Kotlin Coroutines, you can see more information [here](https://github.com/Kotlin/kotlinx.coroutines).
-
-```kotlin
-implementation("io.github.vinnih-1:osukdk:1.1.0-beta")
-```
-
-### Maven
-
-```xml
-<dependency>
-    <groupId>io.github.vinnih-1</groupId>
-    <artifactId>osukdk</artifactId>
-    <version>1.1.0-beta</version>
-</dependency>
-```
-
-## Creating a Client
-
-### Client Credentials Grant
+## Quick start
 
 ```kotlin
 val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).createAsync()
-val user = api.getUser(21009314).also { println(it.username) }
+
+val user = api.getUser(21009314)
+println(user.username)
 ```
 
-## Using chat
+That's it for public data. You only need extra setup for things that act *as a user* (chat, friends, forum posting, pinning scores): see [Authentication](guide/authentication.md).
 
-> If you specify the `REDIRECT_URI` you will get an `Authorization Code Grant` automatically.
+## Where to next
 
-```kotlin
-val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).apply {
-    redirectUri = "http://localhost:3914" // This must match the registered Application Callback URL exactly.
-    scopes = listOf(Scopes.PUBLIC, Scopes.CHAT_READ, Scopes.CHAT_WRITE_MANAGE, Scopes.CHAT_WRITE)
-}.create()
-
-api.sendPM(21009314, "Hello Vinnih! :D").also { (message) ->
-    println(message.content)
-}
-```
-
----
-
-> ## **Next step: [Endpoints](endpoints/)**
+| I want to... | Go to |
+|---|---|
+| Add the library to my project | [Installation](guide/installation.md) |
+| Get a client ID/secret and pick scopes | [Authentication](guide/authentication.md) |
+| Use it from Java, or without coroutines | [Async & sync](guide/async-and-sync.md) |
+| Send and receive chat messages | [Using chat](guide/chat.md) |
+| Page through big result lists | [Pagination](guide/pagination.md) |
+| Understand the returned objects | [Working with models](guide/models.md) |
+| Handle failures and rate limits | [Errors](guide/errors.md) |
+| Find a specific method | [Endpoints overview](endpoints/index.md) |
+| See what changed between versions | [Changelog](changelog.md) |

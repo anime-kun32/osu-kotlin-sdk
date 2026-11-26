@@ -13,7 +13,10 @@ data class UserStatistics(
     val countMiss: Int,
     val countryRank: Int? = null,
     val gradeCounts: GradeCounts,
-    val hitAccuracy: Float,
+    /** Percentage (0-100). Deprecated upstream, prefer [accuracy]. */
+    val hitAccuracy: Float? = null,
+    /** Accuracy as a decimal in the [0, 1] range. */
+    val accuracy: Float? = null,
     val isRanked: Boolean,
     val level: Level,
     val maximumCombo: Int,
@@ -27,6 +30,8 @@ data class UserStatistics(
     val totalHits: Long,
     val totalScore: Long,
     val replaysWatchedByOthers: Int,
+    /** Difference between current rank and rank 30 days ago, according to pp. */
+    @SerialName("rank_change_since_30_days") val rankChangeSince30Days: Int? = null,
 ) {
     @Serializable
     data class Level(

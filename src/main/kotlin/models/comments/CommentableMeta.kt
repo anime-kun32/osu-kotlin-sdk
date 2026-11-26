@@ -10,6 +10,8 @@ data class CommentableMeta(
     val title: String? = null,
     val type: String? = null,
     val url: String? = null,
+    /** `true` if new comments are disabled. */
+    val locked: Boolean? = null,
     val currentUserAttributes: CurrentUserAttributes? = null
 ) {
 

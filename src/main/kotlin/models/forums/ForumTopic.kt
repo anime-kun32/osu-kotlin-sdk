@@ -16,7 +16,8 @@ data class ForumTopic(
     val title: String,
     val type: String,
     val updatedAt: String,
-    val userId: Int
+    val userId: Int,
+    val views: Int? = null
 ) {
 
     @Serializable

@@ -17,7 +17,6 @@ data class User(
     val playmode: Ruleset? = null,
     val playstyle: List<String>? = null,
     val postCount: Int? = null,
-    val profileHue: Int? = null,
     val title: String? = null,
     val titleUrl: String? = null,
     val twitter: String? = null,

@@ -3,15 +3,51 @@ site_url: https://Vinnih-1.github.io/osu-kotlin-sdk/
 repo_url: https://github.com/Vinnih-1/osu-kotlin-sdk
 repo_name: osu-kotlin-sdk
 nav:
-  - Installation: index.md
-  - Endpoints: endpoints.md
+  - Home: index.md
+  - Guide:
+      - Installation: guide/installation.md
+      - Authentication: guide/authentication.md
+      - Async & sync: guide/async-and-sync.md
+      - Using chat: guide/chat.md
+      - Pagination: guide/pagination.md
+      - Working with models: guide/models.md
+      - Errors: guide/errors.md
+  - Endpoints:
+      - Overview: endpoints/index.md
+      - Beatmap Packs: endpoints/beatmap-packs.md
+      - Beatmaps: endpoints/beatmaps.md
+      - Beatmapset Discussions: endpoints/beatmapset-discussions.md
+      - Beatmapsets: endpoints/beatmapsets.md
+      - Changelog: endpoints/changelog.md
+      - Scores: endpoints/scores.md
+      - Users: endpoints/users.md
+      - Comments: endpoints/comments.md
+      - Chat: endpoints/chat.md
+      - Events: endpoints/events.md
+      - Forums: endpoints/forums.md
+      - Search: endpoints/search.md
+      - Matches: endpoints/matches.md
+      - Multiplayer: endpoints/multiplayer.md
+      - News: endpoints/news.md
+      - OAuth Tokens: endpoints/oauth-tokens.md
+      - Ranking: endpoints/ranking.md
+      - Teams: endpoints/teams.md
+      - Wiki: endpoints/wiki.md
+  - Changelog: changelog.md
 markdown_extensions:
   - pymdownx.highlight:
-      linenums: true
       use_pygments: true
       pygments_lang_class: true
   - pymdownx.inlinehilite
   - pymdownx.superfences
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.snippets:
+      base_path: ['.']
+      check_paths: true
 theme:
   name: material
   favicon: img/favicon.png
@@ -20,6 +56,8 @@ theme:
     - navigation.tabs
     - navigation.top
     - toc.integrate
+    - content.code.copy
+    - search.highlight
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default

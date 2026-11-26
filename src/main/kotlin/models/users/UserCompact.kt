@@ -2,12 +2,16 @@ package models.users
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import models.seasons.SeasonStats
+import models.teams.Team
 
 @Serializable
 open class UserCompact(
     val id: Int = 0,
     val username: String = "",
     var profileColour: String? = null,
+    /** Custom profile colour hue in HSL degrees. */
+    val profileHue: Int? = null,
     val avatarUrl: String = "",
     val countryCode: String = "",
     val lastVisit: String? = null,
@@ -30,6 +34,9 @@ open class UserCompact(
     val activeTournamentBanners: List<ProfileBanner>? = null,
     val badges: List<UserBadge>? = null,
     val beatmapPlaycountsCount: Int? = null,
+    val country: Country? = null,
+    /** Best active season ranking for the requested ruleset. */
+    val currentSeasonStats: SeasonStats? = null,
     val favouriteBeatmapsetCount: Int? = null,
     val followUserMapping: List<Int>? = null,
     val followerCount: Int? = null,
@@ -42,13 +49,22 @@ open class UserCompact(
     val mappingFollowerCount: Int? = null,
     val monthlyPlaycounts: List<UserMonthlyPlaycount>? = null,
     val nominatedBeatmapsetCount: Int? = null,
+    val page: ProfilePage? = null,
+    val pendingBeatmapsetCount: Int? = null,
+    val previousUsernames: List<String>? = null,
     val rankHighest: RankHighest? = null,
+    val rankHistory: RankHistory? = null,
+    val rankedBeatmapsetCount: Int? = null,
+    val replaysWatchedCounts: List<UserMonthlyPlaycount>? = null,
     val scoresBestCount: Int? = null,
     val scoresFirstCount: Int? = null,
     val scoresRecentCount: Int? = null,
     val sessionVerified: Boolean? = null,
     val statistics: UserStatistics? = null,
-    val statisticsRulesets: UserStatisticsRulesets? = null
+    val statisticsRulesets: UserStatisticsRulesets? = null,
+    val supportLevel: Int? = null,
+    val team: Team? = null,
+    val userAchievements: List<UserAchievement>? = null
 ) {
     @Serializable
     class RankHighest(
@@ -59,7 +75,33 @@ open class UserCompact(
     @Serializable
     data class Kudosu(
         val available: Int,
-        val total: Int
+        val total: Int,
+        /** Global kudosu rank. `null` if the user has no kudosu or is outside the top 1,000. */
+        val rank: Int? = null
+    )
+
+    @Serializable
+    data class Country(
+        val code: String,
+        val name: String
+    )
+
+    @Serializable
+    data class ProfilePage(
+        val html: String? = null,
+        val raw: String? = null
+    )
+
+    @Serializable
+    data class RankHistory(
+        val mode: String,
+        val data: List<Int>
+    )
+
+    @Serializable
+    data class UserAchievement(
+        val achievedAt: String,
+        val achievementId: Int
     )
 
     @Serializable

@@ -16,6 +16,7 @@ data class NewsPost(
     val updatedAt: String,
     val preview: String? = null,
     val content: String? = null,
+    val contentMarkdown: String? = null,
     val navigation: Navigation? = null
 ) {
     @Serializable

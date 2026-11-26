@@ -12,5 +12,22 @@ data class ChatChannel(
     val type: ChannelType,
     val messageLengthLimit: Int,
     val moderated: Boolean,
-    val uuid: String? = null
-)
+    val uuid: String? = null,
+
+    /** Only present on some responses. */
+    val activeUserCount: Int? = null,
+    val currentUserAttributes: CurrentUserAttributes? = null,
+    val lastMessageId: Long? = null,
+    /** Deprecated by osu-web; use [CurrentUserAttributes.lastReadId]. */
+    val lastReadId: Long? = null,
+    /** User ids in the channel (not included for public channels). */
+    val users: List<Int>? = null
+) {
+
+    @Serializable
+    data class CurrentUserAttributes(
+        val canMessage: Boolean? = null,
+        val canMessageError: String? = null,
+        val lastReadId: Long? = null
+    )
+}
