@@ -12,6 +12,9 @@ import endpoints.responses.beatmapsets.SearchBeatmapsetResponse
 import endpoints.responses.changelog.BuildResponse
 import endpoints.responses.chat.CreateNewPMResponse
 import endpoints.responses.chat.GetChannelResponse
+import endpoints.responses.chat.ChatKeepaliveResponse
+import endpoints.responses.chat.ChatUpdatesResponse
+import models.teams.TeamExtended
 import endpoints.responses.events.EventsResponse
 import endpoints.responses.forums.CreateTopicResponse
 import endpoints.responses.forums.ForumAndTopicsResponse
@@ -937,4 +940,103 @@ interface OsuSDKSync {
      *  implements endpoint: https://osu.ppy.sh/docs/index.html#get-wiki-page
      */
     fun getWikiPage(locale: String, path: String): WikiPage
+
+    /**
+     *  Lookup Beatmap
+     *
+     *  Returns a beatmap, looked up by checksum, filename or id. At least one must be given.
+     *
+     *  @param checksum (Optional) A beatmap checksum.
+     *  @param filename (Optional) A filename to lookup.
+     *  @param id (Optional) A beatmap ID to lookup.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#lookup-beatmap
+     */
+    fun lookupBeatmap(checksum: String? = null, filename: String? = null, id: Int? = null): Beatmap
+
+    /**
+     *  Get Team
+     *
+     *  Returns the details of a team, including its leader, members and statistics.
+     *
+     *  @param team Id or `@`-prefixed short name of the team (e.g. `1` or `@TEAM`).
+     *  @param mode (Optional) The Ruleset to get the team statistics for. The default ruleset of the team is used if not specified.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#get-team
+     */
+    fun getTeam(team: String, mode: Ruleset? = null): TeamExtended
+
+    /**
+     *  Pin Score
+     *
+     *  Pins a score to the current user's profile.
+     *
+     *  @param scoreId The id of the Score to pin.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#pin-score
+     */
+    fun pinScore(scoreId: Long)
+
+    /**
+     *  Unpin Score
+     *
+     *  Unpins a score from the current user's profile.
+     *
+     *  @param scoreId The id of the Score to unpin.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#unpin-score
+     */
+    fun unpinScore(scoreId: Long)
+
+    /**
+     *  Reorder Pinned Score
+     *
+     *  Changes the pinned position of a score on the current user's profile.
+     *
+     *  @param scoreId The id of the Score to move.
+     *  @param afterScoreId (Optional) The id of the Score to move the score after.
+     *  @param beforeScoreId (Optional) The id of the Score to move the score before.
+     *
+     *  At least one of afterScoreId or beforeScoreId is required.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#reorder-pinned-score
+     */
+    fun reorderPinnedScore(scoreId: Long, afterScoreId: Long? = null, beforeScoreId: Long? = null)
+
+    /**
+     *  Chat Keepalive
+     *
+     *  Request periodically to reset the chat activity timeout. Also returns an updated list of recent silences.
+     *
+     *  @param historySince (Optional) UserSilences after the specified id to return. Takes precedence over since.
+     *  @param since (Optional) UserSilences after the specified message_id to return.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#chat-keepalive
+     */
+    fun chatKeepalive(historySince: Int? = null, since: Long? = null): ChatKeepaliveResponse
+
+    /**
+     *  Get Updates
+     *
+     *  Returns the list of channels the current user is in along with an updated list of silences.
+     *
+     *  @param historySince (Optional) UserSilences after the specified id to return. Takes precedence over since.
+     *  @param since (Optional) UserSilences after the specified message_id to return.
+     *  @param includes (Optional) Fields to include in the response: `presence`, `silences`. Returns all if not specified.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#get-updates
+     */
+    fun getChatUpdates(historySince: Int? = null, since: Long? = null, includes: List<String>? = null): ChatUpdatesResponse
+
+    /**
+     *  Mark Channel as Read
+     *
+     *  Marks the channel as read up to the given message id. The read marker cannot be moved backwards.
+     *
+     *  @param channelId The channel_id of the channel to mark as read.
+     *  @param messageId The message_id of the message to mark as read up to.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#mark-channel-as-read
+     */
+    fun markChannelAsRead(channelId: Int, messageId: Long)
 }

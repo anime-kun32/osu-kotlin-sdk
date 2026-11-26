@@ -1,6 +1,7 @@
 package models.scores
 
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonElement
 import models.beatmaps.Beatmap
 import models.beatmaps.Beatmapset
 import models.users.UserCompact
@@ -13,13 +14,14 @@ data class Score(
     val maxCombo: Int,
     val beatmapId: Int,
     val buildId: Int?,
-    val classicTotalScore: Int,
+    val classicTotalScore: Long,
     val endedAt: String,
     val hasReplay: Boolean,
     val isPerfectCombo: Boolean,
     val legacyPerfect: Boolean,
     val legacyScoreId: Long?,
     val legacyTotalScore: Long,
+    val maximumStatistics: Statistics? = null,
     val mods: List<Mod>,
     val passed: Boolean,
     val pp: Float?,
@@ -31,6 +33,7 @@ data class Score(
     val startedAt: String?,
     val statistics: Statistics,
     val totalScore: Int,
+    val totalScoreWithoutMods: Long? = null,
     val type: String,
     val userId: Int,
 
@@ -43,7 +46,8 @@ data class Score(
     val beatmap: Beatmap? = null,
     val beatmapset: Beatmapset? = null,
     val currentUserAttributes: CurrentUserAttributes? = null,
-    val match: String? = null, //Undocumented attribute
+    // Multiplayer match data (`slot`, `team`, `pass`). Only for legacy match scores.
+    val match: JsonElement? = null,
     val position: Int? = null,
     val rankCountry: Int? = null,
     val rankGlobal: Int? = null,

@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "io.github.vinnih-1"
-version = "1.1.0-beta"
+version = "1.2.0-beta"
 
 mavenPublishing {
     publishToMavenCentral()
@@ -90,10 +90,10 @@ tasks.jacocoTestReport {
 }
 
 signing {
-    val secretKeyFile = File(System.getenv("SECRET_KEY_FILE"))
+    val secretKeyFile = System.getenv("SECRET_KEY_FILE")?.let { File(it) }
     val signingPassword = project.findProperty("signing.password") as String? ?: System.getenv("SIGNING_PASSWORD")
 
-    if (secretKeyFile.exists() && signingPassword != null) {
+    if (secretKeyFile != null && secretKeyFile.exists() && signingPassword != null) {
         useGpgCmd()
         useInMemoryPgpKeys(secretKeyFile.readText(), signingPassword)
     }

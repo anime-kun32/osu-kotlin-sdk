@@ -149,7 +149,14 @@ class Auth(
         var body = mapOf(
             "client_id" to JsonPrimitive(clientId),
             "client_secret" to JsonPrimitive(clientSecret),
-            "scope" to JsonPrimitive(Scopes.PUBLIC.value),
+            // Client credentials only support `public` and scopes that allow delegation, so the
+            // requested scopes are only forwarded when delegating (the `delegate` scope was
+            // previously impossible to request because `public` was always sent).
+            "scope" to JsonPrimitive(
+                if (grantType == GrantType.CLIENT_CREDENTIALS && redirectUri.isNullOrEmpty() && Scopes.DELEGATE in scopes)
+                    scopes.joinToString(separator = " ") { it.value }
+                else Scopes.PUBLIC.value
+            ),
             "grant_type" to JsonPrimitive(grantType.value)
         )
         if (grantType == GrantType.AUTHORIZATION_CODE || !redirectUri.isNullOrEmpty()) {

@@ -29,6 +29,10 @@ import endpoints.requests.ranking.GetRankingRequestImpl
 import endpoints.requests.ranking.GetSpotlightsRequestImpl
 import endpoints.requests.scores.GetScoresRequestImpl
 import endpoints.requests.scores.ScoreDownloadRequestImpl
+import endpoints.requests.scores.PinScoreRequestImpl
+import endpoints.requests.scores.ReorderPinnedScoreRequestImpl
+import endpoints.requests.scores.UnpinScoreRequestImpl
+import endpoints.requests.teams.GetTeamRequestImpl
 import endpoints.requests.user.*
 import endpoints.requests.wiki.GetWikiPageRequestImpl
 import enums.*
@@ -274,4 +278,20 @@ class OsuKDK(private val client: HttpClient) : OsuSDK {
     override suspend fun getSpotlights() = GetSpotlightsRequestImpl().request(client)
 
     override suspend fun getWikiPage(locale: String, path: String) = GetWikiPageRequestImpl(locale, path).request(client)
+
+    override suspend fun lookupBeatmap(checksum: String?, filename: String?, id: Int?) = LookupBeatmapRequestImpl(checksum, filename, id).request(client)
+
+    override suspend fun getTeam(team: String, mode: Ruleset?) = GetTeamRequestImpl(team, mode).request(client)
+
+    override suspend fun pinScore(scoreId: Long) = PinScoreRequestImpl(scoreId).request(client)
+
+    override suspend fun unpinScore(scoreId: Long) = UnpinScoreRequestImpl(scoreId).request(client)
+
+    override suspend fun reorderPinnedScore(scoreId: Long, afterScoreId: Long?, beforeScoreId: Long?) = ReorderPinnedScoreRequestImpl(scoreId, afterScoreId, beforeScoreId).request(client)
+
+    override suspend fun chatKeepalive(historySince: Int?, since: Long?) = ChatKeepaliveRequestImpl(historySince, since).request(client)
+
+    override suspend fun getChatUpdates(historySince: Int?, since: Long?, includes: List<String>?) = GetChatUpdatesRequestImpl(historySince, since, includes).request(client)
+
+    override suspend fun markChannelAsRead(channelId: Int, messageId: Long) = MarkChannelAsReadRequestImpl(channelId, messageId).request(client)
 }
