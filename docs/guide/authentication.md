@@ -27,18 +27,37 @@ If you want to act as a user, also set the **Application Callback URL** (for exa
     ```
 
     On the first request the SDK opens your browser and listens on the host and port of `redirectUri` to receive the authorization code.
-    That needs a desktop environment; on a headless server, pass tokens yourself (see below).
+    That needs a desktop environment. **On Android, or any machine without a browser, see [Android](android.md)**, which shows how to get the code yourself and pass it in with `authorizationCode`.
 
 === "Existing tokens"
 
-    If you already have tokens (for example stored from an earlier login), hand them over instead of logging in again:
+    If you already have tokens (for example saved from an earlier login), pass them to the constructor instead of logging in again. Set `redirectUri` too when they came from a user login, so the SDK can refresh them:
 
     ```kotlin
-    val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).apply {
-        accessToken = "..."
-        refreshToken = "..."
-    }.createAsync()
+    val api = Auth(
+        YOUR_CLIENT_ID, YOUR_CLIENT_SECRET,
+        redirectUri = "http://localhost:3914",
+        accessToken = savedAccessToken,
+        refreshToken = savedRefreshToken,
+    ).createAsync()
     ```
+
+    !!! note
+        `accessToken` is read when `Auth` is created, so pass it as a constructor argument. Setting it later (for example inside `apply { }`) has no effect.
+
+## Saving tokens between runs
+
+User tokens expire after about 24 hours. The SDK refreshes them for you with the refresh token (no browser) and reports every new pair through `onTokens`, so you can save them:
+
+```kotlin
+val auth = Auth(CLIENT_ID, CLIENT_SECRET, redirectUri = "http://localhost:3914",
+    accessToken = saved?.access, refreshToken = saved?.refresh)
+auth.onTokens = { access, refresh -> store.save(access, refresh) }
+val api = auth.createAsync()
+```
+
+!!! info "New in 1.2.0"
+    Before 1.2.0 a refresh re-ran the whole browser login. Refreshing with the refresh token and `onTokens` are new.
 
 ## Scopes
 

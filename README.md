@@ -59,15 +59,15 @@ api.sendPM(21009314, "Hello Vinnih! :D").also { (message) ->
 
 ## New in 1.2.0
 
-Synced with the osu-web API docs up to November 2026. See [CHANGELOG.md](CHANGELOG.md) for the full list, including breaking changes.
+Synced with the osu-web API docs up to November 2026. Only routes that work with normal OAuth tokens are included; osu!lazer-only routes are left out ([why](docs/guide/lazer-only.md)). See [CHANGELOG.md](CHANGELOG.md) for everything, including breaking changes.
 
 | Method | Endpoint | Notes |
 | --- | --- | --- |
 | `lookupBeatmap(checksum, filename, id)` | [Lookup Beatmap](https://osu.ppy.sh/docs/index.html#lookup-beatmap) | Give at least one of the three |
 | `getTeam(team, mode)` | [Get Team](https://osu.ppy.sh/docs/index.html#get-team) | `team` is an id or `@SHORT` name |
-| `pinScore(scoreId)` | [Pin Score](https://osu.ppy.sh/docs/index.html#pin-score) | Acts on the authorized user |
-| `unpinScore(scoreId)` | [Unpin Score](https://osu.ppy.sh/docs/index.html#unpin-score) | Acts on the authorized user |
-| `reorderPinnedScore(scoreId, afterScoreId, beforeScoreId)` | [Reorder Pinned Score](https://osu.ppy.sh/docs/index.html#reorder-pinned-score) | One of after/before is required |
+| `searchBeatmapset(query, mode, status, sort, ...)` | [Search Beatmapset](https://osu.ppy.sh/docs/index.html#search-beatmapset) | Filters come from the osu-web source, not the official docs |
+| `lockTopic(topicId, lock)` | [Lock Topic](https://osu.ppy.sh/docs/index.html#lock-topic) | Needs `forum.write_manage` |
+| `pinTopic(topicId, pin)` | [Pin Topic](https://osu.ppy.sh/docs/index.html#pin-topic) | Needs `forum.write_manage` |
 | `chatKeepalive(historySince, since)` | [Chat Keepalive](https://osu.ppy.sh/docs/index.html#chat-keepalive) | Call periodically to avoid chat timeout |
 | `getChatUpdates(historySince, since, includes)` | [Get Updates](https://osu.ppy.sh/docs/index.html#get-updates) | Channels + silences |
 | `markChannelAsRead(channelId, messageId)` | [Mark Channel as Read](https://osu.ppy.sh/docs/index.html#mark-channel-as-read) | Marker can't move backwards |
@@ -77,18 +77,20 @@ val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).createAsync()
 
 val map = api.lookupBeatmap(checksum = "0123456789abcdef0123456789abcdef")
 val team = api.getTeam("@TEAM", Ruleset.OSU)
-println("${map.id} / ${team.name} (${team.members?.size ?: 0} members)")
+val sets = api.searchBeatmapset(query = "camellia", mode = Ruleset.OSU, status = "ranked", sort = "plays_desc")
 ```
 
 Mod settings are now raw JSON with typed shortcuts:
 
 ```kotlin
 val dt = score.mods.first { it.acronym == "DT" }
-println(dt.speedChange)            // typed accessor
+println(dt.speedChange)             // typed accessor
 println(dt.setting("adjust_pitch")) // any other setting, as JsonElement
 ```
 
-New scopes: `FORUM_WRITE_MANAGE`, `GROUP_PERMISSIONS`, `MULTIPLAYER_WRITE_MANAGE`. To use client-credentials delegation, set `scopes = listOf(Scopes.DELEGATE, ...)` on `Auth` (delegate-capable scopes only, no `PUBLIC`).
+**Android:** the built-in browser login can't run there. `Auth` now has `authorizationUrl()`, `authorizationCode` and `onTokens`, plus a real refresh-token grant. See [docs/guide/android.md](docs/guide/android.md).
+
+New scopes: `FORUM_WRITE_MANAGE`, `GROUP_PERMISSIONS`, `MULTIPLAYER_WRITE_MANAGE`. For client-credentials delegation set `scopes = listOf(Scopes.DELEGATE, ...)` on `Auth` (delegate-capable scopes only, no `PUBLIC`).
 
 ## Requirements
 

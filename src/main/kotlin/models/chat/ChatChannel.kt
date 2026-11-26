@@ -10,8 +10,8 @@ data class ChatChannel(
     val description: String? = null,
     val icon: String? = null,
     val type: ChannelType,
-    val messageLengthLimit: Int,
-    val moderated: Boolean,
+    val messageLengthLimit: Int? = null,
+    val moderated: Boolean? = null,
     val uuid: String? = null,
 
     /** Only present on some responses. */

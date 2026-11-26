@@ -8,10 +8,12 @@ nav:
       - Installation: guide/installation.md
       - Authentication: guide/authentication.md
       - Async & sync: guide/async-and-sync.md
+      - Android: guide/android.md
       - Using chat: guide/chat.md
       - Pagination: guide/pagination.md
       - Working with models: guide/models.md
       - Errors: guide/errors.md
+      - Not included (lazer-only): guide/lazer-only.md
   - Endpoints:
       - Overview: endpoints/index.md
       - Beatmap Packs: endpoints/beatmap-packs.md

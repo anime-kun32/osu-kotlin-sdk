@@ -11,7 +11,7 @@ val user = api.getUser(21009314)
 println(user.username)
 ```
 
-That's it for public data. You only need extra setup for things that act *as a user* (chat, friends, forum posting, pinning scores): see [Authentication](guide/authentication.md).
+That's it for public data. You only need extra setup for things that act *as a user* (chat, friends, forum posting): see [Authentication](guide/authentication.md).
 
 ## Where to next
 
@@ -20,9 +20,11 @@ That's it for public data. You only need extra setup for things that act *as a u
 | Add the library to my project | [Installation](guide/installation.md) |
 | Get a client ID/secret and pick scopes | [Authentication](guide/authentication.md) |
 | Use it from Java, or without coroutines | [Async & sync](guide/async-and-sync.md) |
+| Use it in an Android app | [Android](guide/android.md) |
 | Send and receive chat messages | [Using chat](guide/chat.md) |
 | Page through big result lists | [Pagination](guide/pagination.md) |
 | Understand the returned objects | [Working with models](guide/models.md) |
 | Handle failures and rate limits | [Errors](guide/errors.md) |
 | Find a specific method | [Endpoints overview](endpoints/index.md) |
+| Know why some osu! routes are missing | [Not included (lazer-only)](guide/lazer-only.md) |
 | See what changed between versions | [Changelog](changelog.md) |

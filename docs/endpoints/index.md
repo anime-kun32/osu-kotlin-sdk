@@ -2,6 +2,9 @@
 
 Every method of the SDK, grouped the way the [official osu! API docs](https://osu.ppy.sh/docs/index.html) group them.
 
+!!! info "Only routes that work with normal OAuth tokens"
+    osu! has some routes that only the osu!lazer client can use. They are not in this SDK; see [Not included (lazer-only)](../guide/lazer-only.md).
+
 ## Find a method by task
 
 | I want to... | Method |
@@ -12,12 +15,12 @@ Every method of the SDK, grouped the way the [official osu! API docs](https://os
 | Find a beatmap by file hash | [`lookupBeatmap`](beatmaps.md#lookup-beatmap) |
 | Get a beatmap's star rating and attributes | [`getBeatmapAttributes`](beatmaps.md#get-beatmap-attributes) |
 | Get a user's score on a beatmap | [`getUserBeatmapScore`](beatmaps.md#get-a-user-beatmap-score) |
-| Search beatmapsets | [`searchBeatmapset`](beatmapsets.md#search-beatmapset) |
+| Search beatmapsets (with filters) | [`searchBeatmapset`](beatmapsets.md#search-beatmapset) |
 | Send a private message | [`sendPM`](chat.md#create-new-pm) |
 | Read a channel's messages | [`getChannelMessages`](chat.md#get-channel-messages) |
 | Get the leaderboards | [`getRanking`](ranking.md#get-ranking) |
 | Look up a team | [`getTeam`](teams.md#get-team) |
-| Pin a score to your profile | [`pinScore`](scores.md#pin-score) |
+| Lock a forum topic | [`lockTopic`](forums.md#lock-topic) |
 
 ## All areas
 
@@ -28,12 +31,12 @@ Every method of the SDK, grouped the way the [official osu! API docs](https://os
 | [Beatmapset Discussions](beatmapset-discussions.md) | Read discussion posts, votes and threads on beatmapsets. | 3 |
 | [Beatmapsets](beatmapsets.md) | Search for and fetch beatmapsets and their events. | 3 |
 | [Changelog](changelog.md) | osu! release builds and the changelog listing. | 3 |
-| [Scores](scores.md) | Download scores, list recent scores, and manage pinned scores. | 5 |
+| [Scores](scores.md) | Download scores and list recent scores. | 2 |
 | [Users](users.md) | Profiles, user scores, beatmaps, kudosu and activity, plus your own data and friends. | 9 |
 | [Comments](comments.md) | Read comments on osu! content. | 2 |
 | [Chat](chat.md) | Send and receive messages and manage channels. Needs chat scopes; see [Using chat](../guide/chat.md). | 10 |
 | [Events](events.md) | The site-wide events feed. | 1 |
-| [Forums](forums.md) | Forum listings, topics and posts. Writing needs the forum scopes. | 8 |
+| [Forums](forums.md) | Forum listings, topics and posts. Writing needs `forum.write`; locking and pinning topics needs `forum.write_manage`. | 10 |
 | [Search](search.md) | Site-wide search for users and wiki pages. | 1 |
 | [Matches](matches.md) | Legacy multiplayer match history. | 2 |
 | [Multiplayer](multiplayer.md) | Playlist (multiplayer) rooms and their scores. | 2 |

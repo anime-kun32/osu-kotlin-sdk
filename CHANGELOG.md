@@ -2,18 +2,22 @@
 
 ## 1.2.0-beta
 
-Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26).
+Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26). Only routes that work with normal OAuth tokens are included; osu!lazer-only routes are left out (see [Not included](https://github.com/anime-kun32/osu-kotlin-sdk/blob/master/docs/guide/lazer-only.md)).
 
 ### Breaking
 - `Mod.settings` is now a `JsonObject?` (was a fixed `Settings` class that dropped unknown settings). Typed shortcuts remain on `Mod` (`speedChange`, `adjustPitch`, `restart`, `accuracyJudgeMode`, `circleSize`, `approachRate`, `drainRate`, `overallDifficulty`); use `mod.setting("key")` for others.
 - `Score.classicTotalScore` is now `Long` (classic scores can exceed `Int`).
 - `Score.match` is now `JsonElement?` (was `String?`, but the API returns an object).
 - `UserStatistics.hitAccuracy` is now `Float?` (deprecated upstream; use `accuracy`).
+- `ChatChannel.messageLengthLimit` and `ChatChannel.moderated` are now nullable (not every response includes them).
 - `profileHue` moved from `User` to `UserCompact` (source-compatible for property access).
+- `searchBeatmapset` gained filter parameters after `cursorString`. Calls using only `cursorString` still work.
 
 ### Added
-- Endpoints: `lookupBeatmap`, `getTeam`, `pinScore`, `unpinScore`, `reorderPinnedScore`, `chatKeepalive`, `getChatUpdates`, `markChannelAsRead` (async and sync).
-- Models: `Season`, `SeasonDivision`, `SeasonStats`, `Team`, `TeamExtended`, `TeamStatistics`, `UserSilence`; responses `ChatKeepaliveResponse`, `ChatUpdatesResponse`.
+- Endpoints: `lookupBeatmap`, `getTeam`, `lockTopic`, `pinTopic`, `chatKeepalive`, `getChatUpdates`, `markChannelAsRead` (async and sync).
+- `searchBeatmapset` filters: `query`, `mode`, `status`, `genre`, `language`, `extra`, `general`, `nsfw`, `played`, `ranks`, `sort`. These are not in the official docs; they come from the osu-web source.
+- `Auth`: `authorizationUrl()`, `authorizationCode` and `onTokens`, so login works where the built-in desktop browser flow can't run (Android). Refreshing now uses the refresh token instead of repeating the browser login.
+- Models: `Season`, `SeasonDivision`, `SeasonStats`, `Team`, `TeamExtended`, `TeamStatistics`, `UserSilence`; responses `ChatKeepaliveResponse`, `ChatUpdatesResponse`; enum `TopicPinType`.
 - `Score`: `maximumStatistics`, `totalScoreWithoutMods`.
 - `BeatmapDifficultyAttributes`: flashlight/reading difficulty, top-weighted slider factors, `readingDifficultNoteCount`, `nestedScorePerObject`, `legacyScoreBaseMultiplier`, `maximumLegacyComboScore`, taiko `rhythmDifficultyFactor` and `consistencyFactor`.
 - `UserCompact`: `country`, `team`, `currentSeasonStats`, `page`, `pendingBeatmapsetCount`, `rankedBeatmapsetCount`, `previousUsernames`, `rankHistory`, `replaysWatchedCounts`, `supportLevel`, `userAchievements`; `Kudosu.rank`.
@@ -21,15 +25,17 @@ Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26).
 - `ChatChannel`: `activeUserCount`, `currentUserAttributes`, `lastMessageId`, `lastReadId`, `users`.
 - `ForumTopic.views`, `NewsPost.contentMarkdown`, `CommentableMeta.locked`.
 - Scopes: `FORUM_WRITE_MANAGE`, `GROUP_PERMISSIONS`, `MULTIPLAYER_WRITE_MANAGE`.
+- Offline unit tests (`ModelFixturesTest`) that decode fixtures shaped like the API docs.
 
 ### Fixed
 - Build no longer throws an NPE when `SECRET_KEY_FILE` is unset.
 - Client-credentials token requests forward the requested scopes when `Scopes.DELEGATE` is requested (previously always `public`).
 
 ### Docs
-- Restructured the docs site: separate guide pages (installation, authentication and scopes, async vs sync, chat, pagination, models, errors) and one endpoint page per API area, each with a summary table. `endpoints/` is now an overview with a "find a method by task" table.
-- Documented all new 1.2.0 endpoints and filled in the previously empty `Search Beatmapset`, `Get Beatmapset` and `Get Beatmapset Events` sections.
+- Restructured the docs site: guide pages (installation, authentication and scopes, async vs sync, Android, chat, pagination, models, errors, lazer-only routes) and one endpoint page per API area, each with a summary table. `endpoints/` is now an overview with a "find a method by task" table.
+- Documented all new endpoints and filled in the previously empty `Search Beatmapset`, `Get Beatmapset` and `Get Beatmapset Events` sections.
 
 ### Notes
 - osu-web removed `current_user_attributes` from BeatmapsetDiscussion (2026-10-13); the SDK never modeled it, so nothing changes.
-- Not yet covered: notifications, comment write endpoints, forum pin/lock, multiplayer score lookups, chat create-channel.
+- Not covered yet (available to normal tokens): chat create-channel.
+- Dependency versions (Kotlin, Ktor) were not bumped.

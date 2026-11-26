@@ -50,6 +50,22 @@ class Auth(
     private val stateUuid = UUID.randomUUID()
     private val logger = LoggerFactory.getLogger(this.javaClass)
 
+    /**
+     * An authorization code you obtained yourself, for example with Android Custom Tabs.
+     * When set, the built-in desktop browser and local server login is skipped.
+     * Use together with [redirectUri] (it must be the same one used to get the code).
+     * Codes are single use; the SDK clears it once exchanged.
+     *
+     * @see authorizationUrl
+     */
+    var authorizationCode: String? = null
+
+    /**
+     * Called every time new tokens are obtained (login and automatic refresh),
+     * so you can store them and later pass them back as [accessToken] and [refreshToken].
+     */
+    var onTokens: ((accessToken: String, refreshToken: String?) -> Unit)? = null
+
     private val json = Json {
         ignoreUnknownKeys = true
         prettyPrint = true
@@ -65,17 +81,46 @@ class Auth(
     private suspend fun getCredentialsGrant(): Credentials {
         val request = HttpClient(CIO)
 
-        val credentials = createRequestBody().let {
+        val body = if (shouldRefresh()) createRefreshBody() else createRequestBody()
+
+        val credentials = body.let {
             val response = request.post("${AUTH_URL}/token") {
                 contentType(ContentType.Application.Json)
                 setBody(json.encodeToString(it))
             }
-            json.decodeFromString<Credentials>(response.bodyAsText()).also {
+            json.decodeFromString<Credentials>(response.bodyAsText()).also { creds ->
                 logger.info("New credentials were obtained")
+                val newAccessToken = creds.accessToken
+                if (!newAccessToken.isNullOrEmpty()) {
+                    authorizationCode = null
+                    accessToken = newAccessToken
+                    if (!creds.refreshToken.isNullOrEmpty()) refreshToken = creds.refreshToken
+                    onTokens?.invoke(newAccessToken, creds.refreshToken)
+                }
             }
         }
 
         return credentials
+    }
+
+    /**
+     * Builds the URL the user has to open to authorize your app (authorization code grant).
+     *
+     * Use this where the built-in desktop login can't run, such as Android: open the URL in a
+     * Custom Tab, read `code` and `state` from your redirect, compare `state` with the one you
+     * passed in, then set [authorizationCode].
+     *
+     * @param state a random value you generate and check again on the redirect (CSRF protection).
+     */
+    fun authorizationUrl(state: String = stateUuid.toString()): String {
+        val query = parameters {
+            append("client_id", clientId.toString())
+            append("response_type", "code")
+            append("redirect_uri", requireNotNull(redirectUri) { "redirectUri must be set to build an authorization url" })
+            append("state", state)
+            append("scope", scopes.joinToString(separator = " ") { it.value })
+        }
+        return "$AUTH_URL/authorize?${query.formUrlEncode()}"
     }
 
     /**
@@ -87,14 +132,7 @@ class Auth(
      * @see getAuthorizationCode for more information.
      */
     private fun authorize() {
-        val authorizationUrlQuery = parameters {
-            append("client_id", clientId.toString())
-            append("response_type", "code")
-            append("redirect_uri", redirectUri!!)
-            append("state", stateUuid.toString())
-            append("scope", scopes.joinToString(separator = " ") { it.value })
-        }
-        val uri = URI.create("$AUTH_URL/authorize?${authorizationUrlQuery.formUrlEncode()}")
+        val uri = URI.create(authorizationUrl())
 
         if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.BROWSE))
             Desktop.getDesktop().browse(uri)
@@ -140,6 +178,23 @@ class Auth(
     }
 
     /**
+     * With a refresh token (and a user login, not client credentials) a new access token is
+     * requested with the refresh token instead of asking the user to log in again.
+     */
+    private fun shouldRefresh(): Boolean =
+        !refreshToken.isNullOrEmpty() && (grantType == GrantType.AUTHORIZATION_CODE || !redirectUri.isNullOrEmpty())
+
+    private fun createRefreshBody(): Map<String, JsonElement> {
+        logger.info("Refreshing the access token with the refresh token")
+        return mapOf(
+            "client_id" to JsonPrimitive(clientId),
+            "client_secret" to JsonPrimitive(clientSecret),
+            "grant_type" to JsonPrimitive("refresh_token"),
+            "refresh_token" to JsonPrimitive(refreshToken)
+        )
+    }
+
+    /**
      * This method creates a JSON body to make the request to get an AUTHORIZATION_GRANT
      * and changes the grant type of the class if redirectUri is specified.
      *
@@ -161,7 +216,7 @@ class Auth(
         )
         if (grantType == GrantType.AUTHORIZATION_CODE || !redirectUri.isNullOrEmpty()) {
             body = body.plus(mapOf(
-                "code" to JsonPrimitive(getAuthorizationCode()),
+                "code" to JsonPrimitive(authorizationCode ?: getAuthorizationCode()),
                 "redirect_uri" to JsonPrimitive(redirectUri),
                 "grant_type" to JsonPrimitive(GrantType.AUTHORIZATION_CODE.value.also {
                     grantType = GrantType.AUTHORIZATION_CODE

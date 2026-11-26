@@ -29,9 +29,6 @@ import endpoints.requests.ranking.GetRankingRequestImpl
 import endpoints.requests.ranking.GetSpotlightsRequestImpl
 import endpoints.requests.scores.GetScoresRequestImpl
 import endpoints.requests.scores.ScoreDownloadRequestImpl
-import endpoints.requests.scores.PinScoreRequestImpl
-import endpoints.requests.scores.ReorderPinnedScoreRequestImpl
-import endpoints.requests.scores.UnpinScoreRequestImpl
 import endpoints.requests.teams.GetTeamRequestImpl
 import endpoints.requests.user.*
 import endpoints.requests.wiki.GetWikiPageRequestImpl
@@ -119,7 +116,10 @@ class OsuKDK(private val client: HttpClient) : OsuSDK {
         cursorString: String?,
     ) = GetBeatmapsetDiscussionsRequestImpl(beatmapId, beatmapsetId, beatmapsetStatus, limit, messageTypes, onlyUnresolved, page, sort, userId, withDeleted, cursorString).request(client)
 
-    override suspend fun searchBeatmapset(cursorString: String?) = SearchBeatmapsetRequestImpl(cursorString).request(client)
+    override suspend fun searchBeatmapset(
+        cursorString: String?, query: String?, mode: Ruleset?, status: String?, genre: Int?, language: Int?,
+        extra: List<String>?, general: List<String>?, nsfw: Boolean?, played: String?, ranks: List<String>?, sort: String?
+    ) = SearchBeatmapsetRequestImpl(cursorString, query, mode, status, genre, language, extra, general, nsfw, played, ranks, sort).request(client)
 
     override suspend fun getBeatmapset(beatmapsetId: Int) = GetBeatmapsetRequestImpl(beatmapsetId).request(client)
 
@@ -283,15 +283,16 @@ class OsuKDK(private val client: HttpClient) : OsuSDK {
 
     override suspend fun getTeam(team: String, mode: Ruleset?) = GetTeamRequestImpl(team, mode).request(client)
 
-    override suspend fun pinScore(scoreId: Long) = PinScoreRequestImpl(scoreId).request(client)
 
-    override suspend fun unpinScore(scoreId: Long) = UnpinScoreRequestImpl(scoreId).request(client)
 
-    override suspend fun reorderPinnedScore(scoreId: Long, afterScoreId: Long?, beforeScoreId: Long?) = ReorderPinnedScoreRequestImpl(scoreId, afterScoreId, beforeScoreId).request(client)
 
     override suspend fun chatKeepalive(historySince: Int?, since: Long?) = ChatKeepaliveRequestImpl(historySince, since).request(client)
 
     override suspend fun getChatUpdates(historySince: Int?, since: Long?, includes: List<String>?) = GetChatUpdatesRequestImpl(historySince, since, includes).request(client)
 
     override suspend fun markChannelAsRead(channelId: Int, messageId: Long) = MarkChannelAsReadRequestImpl(channelId, messageId).request(client)
+
+    override suspend fun lockTopic(topicId: Int, lock: Boolean) = LockTopicRequestImpl(topicId, lock).request(client)
+
+    override suspend fun pinTopic(topicId: Int, pin: TopicPinType) = PinTopicRequestImpl(topicId, pin).request(client)
 }

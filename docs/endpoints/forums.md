@@ -1,6 +1,6 @@
 # Forums
 
-Forum listings, topics and posts. Writing needs the forum scopes.
+Forum listings, topics and posts. Writing needs `forum.write`; locking and pinning topics needs `forum.write_manage`.
 
 !!! tip
     Signatures are shown in their async (`suspend`) form. For the sync client, drop `suspend`; see [Async & sync](../guide/async-and-sync.md).
@@ -15,6 +15,8 @@ Forum listings, topics and posts. Writing needs the forum scopes.
 | [`getForumAndTopics`](#get-forum-and-topics) | Get a forum by id, its pinned topics, recent topics, and its subforums. |
 | [`editTopic`](#edit-topic) | Edit topic. |
 | [`editPost`](#edit-post) | Edit specified forum post. |
+| [`lockTopic`](#lock-topic) | Locks or unlocks a forum topic. *(new in 1.2.0)* |
+| [`pinTopic`](#pin-topic) | Pins or unpins a forum topic. *(new in 1.2.0)* |
 
 ---
 
@@ -147,3 +149,37 @@ Implements endpoint: [https://osu.ppy.sh/docs/index.html#edit-post](https://osu.
 |-----------|-------------------------------------|
 | postId    | Id of the post.                     |
 | body      | New post content in BBCode format.  |
+
+## Lock Topic
+
+```kotlin
+suspend fun lockTopic(topicId: Int, lock: Boolean)
+```
+
+Locks or unlocks a forum topic.
+
+Requires the `forum.write_manage` scope. *(new in 1.2.0)*
+
+Implements endpoint: [https://osu.ppy.sh/docs/index.html#lock-topic](https://osu.ppy.sh/docs/index.html#lock-topic)
+
+| Attribute | Description |
+|---|---|
+| topicId | The id of the topic. |
+| lock | `true` to lock the topic, `false` to unlock it. |
+
+## Pin Topic
+
+```kotlin
+suspend fun pinTopic(topicId: Int, pin: TopicPinType)
+```
+
+Pins or unpins a forum topic.
+
+Requires the `forum.write_manage` scope. *(new in 1.2.0)*
+
+Implements endpoint: [https://osu.ppy.sh/docs/index.html#pin-topic](https://osu.ppy.sh/docs/index.html#pin-topic)
+
+| Attribute | Description |
+|---|---|
+| topicId | The id of the topic. |
+| pin | `TopicPinType.UNPIN` to unpin, `STICKY` for a sticky topic, `ANNOUNCEMENT` for an announcement. |

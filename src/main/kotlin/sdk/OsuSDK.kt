@@ -264,7 +264,42 @@ interface OsuSDK {
         cursorString: String? = null,
     ): BeatmapsetDiscussionResponse
 
-    suspend fun searchBeatmapset(cursorString: String? = null): SearchBeatmapsetResponse
+    /**
+     *  Search Beatmapset
+     *
+     *  Searches beatmapsets. Every filter is optional.
+     *
+     *  @param cursorString CursorString for pagination.
+     *  @param query Text to search for; supports osu! website search syntax.
+     *  @param mode Only beatmapsets with a beatmap in this ruleset.
+     *  @param status One of: any, leaderboard, ranked, qualified, loved, favourites, pending, wip, graveyard, mine.
+     *  @param genre Genre id.
+     *  @param language Language id.
+     *  @param extra Any of: video, storyboard.
+     *  @param general Any of: recommended, converts, follows, spotlights, featured_artists.
+     *  @param nsfw Whether to include explicit content.
+     *  @param played Supporter only. One of: any, played, unplayed.
+     *  @param ranks Supporter only. Any of: XH, X, SH, S, A, B, C, D.
+     *  @param sort Field and direction, e.g. `ranked_desc` or `title_asc`. Fields: artist, creator, difficulty, favourites, nominations, plays, ranked, rating, relevance, title, updated.
+     *
+     *  The osu! API docs do not document these filters; they come from the osu-web source code.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#search-beatmapset
+     */
+    suspend fun searchBeatmapset(
+        cursorString: String? = null,
+        query: String? = null,
+        mode: Ruleset? = null,
+        status: String? = null,
+        genre: Int? = null,
+        language: Int? = null,
+        extra: List<String>? = null,
+        general: List<String>? = null,
+        nsfw: Boolean? = null,
+        played: String? = null,
+        ranks: List<String>? = null,
+        sort: String? = null
+    ): SearchBeatmapsetResponse
 
     suspend fun getBeatmapset(beatmapsetId: Int): Beatmapset
 
@@ -967,43 +1002,6 @@ interface OsuSDK {
     suspend fun getTeam(team: String, mode: Ruleset? = null): TeamExtended
 
     /**
-     *  Pin Score
-     *
-     *  Pins a score to the current user's profile.
-     *
-     *  @param scoreId The id of the Score to pin.
-     *
-     *  implements endpoint: https://osu.ppy.sh/docs/index.html#pin-score
-     */
-    suspend fun pinScore(scoreId: Long)
-
-    /**
-     *  Unpin Score
-     *
-     *  Unpins a score from the current user's profile.
-     *
-     *  @param scoreId The id of the Score to unpin.
-     *
-     *  implements endpoint: https://osu.ppy.sh/docs/index.html#unpin-score
-     */
-    suspend fun unpinScore(scoreId: Long)
-
-    /**
-     *  Reorder Pinned Score
-     *
-     *  Changes the pinned position of a score on the current user's profile.
-     *
-     *  @param scoreId The id of the Score to move.
-     *  @param afterScoreId (Optional) The id of the Score to move the score after.
-     *  @param beforeScoreId (Optional) The id of the Score to move the score before.
-     *
-     *  At least one of afterScoreId or beforeScoreId is required.
-     *
-     *  implements endpoint: https://osu.ppy.sh/docs/index.html#reorder-pinned-score
-     */
-    suspend fun reorderPinnedScore(scoreId: Long, afterScoreId: Long? = null, beforeScoreId: Long? = null)
-
-    /**
      *  Chat Keepalive
      *
      *  Request periodically to reset the chat activity timeout. Also returns an updated list of recent silences.
@@ -1039,4 +1037,28 @@ interface OsuSDK {
      *  implements endpoint: https://osu.ppy.sh/docs/index.html#mark-channel-as-read
      */
     suspend fun markChannelAsRead(channelId: Int, messageId: Long)
+
+    /**
+     *  Lock Topic
+     *
+     *  Locks or unlocks a forum topic. Requires the `forum.write_manage` scope.
+     *
+     *  @param topicId Id of the topic.
+     *  @param lock `true` to lock the topic, `false` to unlock it.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#lock-topic
+     */
+    suspend fun lockTopic(topicId: Int, lock: Boolean)
+
+    /**
+     *  Pin Topic
+     *
+     *  Pins, or unpins, a forum topic. Requires the `forum.write_manage` scope.
+     *
+     *  @param topicId Id of the topic.
+     *  @param pin UNPIN to unpin, STICKY for a sticky topic, ANNOUNCEMENT for an announcement.
+     *
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#pin-topic
+     */
+    suspend fun pinTopic(topicId: Int, pin: TopicPinType)
 }
