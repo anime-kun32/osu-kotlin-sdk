@@ -9,7 +9,7 @@ plugins {
     alias(libs.plugins.jacoco)
 }
 
-group = "io.github.vinnih-1"
+group = "com.animekun32"
 version = "1.2.0-beta"
 
 mavenPublishing {

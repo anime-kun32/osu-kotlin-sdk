@@ -30,7 +30,7 @@ com.github.anime-kun32:osu-kotlin-sdk:master-SNAPSHOT
 
 ```xml
 <dependency>
-    <groupId>io.github.vinnih-1</groupId>
+    <groupId>com.animekun32</groupId>
     <artifactId>osukdk</artifactId>
     <version>1.1.0-beta</version>
 </dependency>

@@ -8,14 +8,14 @@
 ## Gradle (Kotlin DSL)
 
 ```kotlin
-implementation("io.github.vinnih-1:osukdk:1.1.0-beta")
+implementation("com.animekun32:osukdk:1.1.0-beta")
 ```
 
 ## Maven
 
 ```xml
 <dependency>
-    <groupId>io.github.vinnih-1</groupId>
+    <groupId>com.animekun32</groupId>
     <artifactId>osukdk</artifactId>
     <version>1.1.0-beta</version>
 </dependency>

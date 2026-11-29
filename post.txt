@@ -25,7 +25,7 @@ Gradle (Kotlin DSL)
 This project needs to be used with Coroutines, you can see more information [url=https://github.com/Kotlin/kotlinx.coroutines]here[/url].
 
 [code]
-implementation("io.github.vinnih-1:osukdk:VERSION")
+implementation("com.animekun32:osukdk:VERSION")
 [/code]
 
 [size=150][b]Quickstart[/b][/size]
