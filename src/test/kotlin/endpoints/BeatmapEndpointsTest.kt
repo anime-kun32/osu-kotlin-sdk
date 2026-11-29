@@ -1,8 +1,8 @@
 package endpoints
 
-import OsuApiProvider
-import enums.ModLegacy
-import enums.Ruleset
+import com.animekun32.osu.OsuApiProvider
+import com.animekun32.osu.enums.ModLegacy
+import com.animekun32.osu.enums.Ruleset
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertNotNull

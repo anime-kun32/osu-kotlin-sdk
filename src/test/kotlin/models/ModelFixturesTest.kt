@@ -1,15 +1,15 @@
 package models
 
 import OsuKDK
-import credentials.Auth
+import com.animekun32.osu.credentials.Auth
 import endpoints.responses.chat.ChatUpdatesResponse
-import enums.Scopes
-import models.chat.ChatChannel
-import models.scores.Score
-import models.seasons.SeasonStats
-import models.teams.TeamExtended
-import models.users.UserCompact
-import models.beatmaps.BeatmapDifficultyAttributes
+import com.animekun32.osu.enums.Scopes
+import com.animekun32.osu.models.chat.ChatChannel
+import com.animekun32.osu.models.scores.Score
+import com.animekun32.osu.models.seasons.SeasonStats
+import com.animekun32.osu.models.teams.TeamExtended
+import com.animekun32.osu.models.users.UserCompact
+import com.animekun32.osu.models.beatmaps.BeatmapDifficultyAttributes
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith

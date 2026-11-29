@@ -1,8 +1,8 @@
 package endpoints
 
-import OsuApiProvider
-import enums.BeatmapPlaycountType
-import enums.ScoreType
+import com.animekun32.osu.OsuApiProvider
+import com.animekun32.osu.enums.BeatmapPlaycountType
+import com.animekun32.osu.enums.ScoreType
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals

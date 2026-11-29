@@ -1,7 +1,7 @@
 package endpoints
 
-import enums.Ruleset
-import enums.RankingType
+import com.animekun32.osu.enums.Ruleset
+import com.animekun32.osu.enums.RankingType
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertNotNull

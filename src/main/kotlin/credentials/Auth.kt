@@ -147,7 +147,7 @@ class Auth(
      *
      * @see getCredentialsGrant
      */
-    private fun getAuthorizationCode(): String {
+    private fun obtainAuthorizationCode(): String {
         try {
             return authorize().let {
                 var params: Map<String, String>? = null
@@ -216,7 +216,7 @@ class Auth(
         )
         if (grantType == GrantType.AUTHORIZATION_CODE || !redirectUri.isNullOrEmpty()) {
             body = body.plus(mapOf(
-                "code" to JsonPrimitive(authorizationCode ?: getAuthorizationCode()),
+                "code" to JsonPrimitive(authorizationCode ?: obtainAuthorizationCode()),
                 "redirect_uri" to JsonPrimitive(redirectUri),
                 "grant_type" to JsonPrimitive(GrantType.AUTHORIZATION_CODE.value.also {
                     grantType = GrantType.AUTHORIZATION_CODE
