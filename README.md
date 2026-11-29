@@ -1,4 +1,4 @@
-# 🎧 OsuKDK ([Documentation](https://vinnih-1.github.io/osu-kotlin-sdk/))
+# 🎧 OsuKDK ([Documentation](https://anime-kun32.github.io/osu-kotlin-sdk/))
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.0-blueviolet?logo=kotlin)](https://kotlinlang.org)
@@ -10,11 +10,11 @@ This project needs to be used with Kotlin Coroutines, you can see more informati
 
 ---
 
-- [Installation](https://github.com/Vinnih-1/osu-kotlin-sdk/tree/master?tab=readme-ov-file#installation)
-- [Quickstart](https://github.com/Vinnih-1/osu-kotlin-sdk/tree/master?tab=readme-ov-file#quickstart)
-- [Using chat](https://github.com/Vinnih-1/osu-kotlin-sdk/tree/master?tab=readme-ov-file#using-chat)
-- [New in 1.2.0](https://github.com/Vinnih-1/osu-kotlin-sdk/tree/master?tab=readme-ov-file#new-in-120)
-- [Requirements](https://github.com/Vinnih-1/osu-kotlin-sdk/tree/master?tab=readme-ov-file#requirements)
+- [Installation](https://github.com/anime-kun32/osu-kotlin-sdk/tree/master?tab=readme-ov-file#installation)
+- [Quickstart](https://github.com/anime-kun32/osu-kotlin-sdk/tree/master?tab=readme-ov-file#quickstart)
+- [Using chat](https://github.com/anime-kun32/osu-kotlin-sdk/tree/master?tab=readme-ov-file#using-chat)
+- [New in 1.2.0](https://github.com/anime-kun32/osu-kotlin-sdk/tree/master?tab=readme-ov-file#new-in-120)
+- [Requirements](https://github.com/anime-kun32/osu-kotlin-sdk/tree/master?tab=readme-ov-file#requirements)
 
 ## Installation
 
@@ -98,4 +98,4 @@ New scopes: `FORUM_WRITE_MANAGE`, `GROUP_PERMISSIONS`, `MULTIPLAYER_WRITE_MANAGE
 
 ## I found a bug / I have a suggestion
 
-You're always welcome to open an [issue](https://github.com/Vinnih-1/osu-kotlin-sdk/issues). I'd really appreciate it.
+You're always welcome to open an [issue](https://github.com/anime-kun32/osu-kotlin-sdk/issues). I'd really appreciate it.
