@@ -1,5 +1,6 @@
 package endpoints
 
+import com.animekun32.osu.OsuApiProvider
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertFails

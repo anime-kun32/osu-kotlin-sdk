@@ -1,8 +1,8 @@
 package models
 
-import OsuKDK
+import com.animekun32.osu.OsuKDK
 import com.animekun32.osu.credentials.Auth
-import endpoints.responses.chat.ChatUpdatesResponse
+import com.animekun32.osu.endpoints.responses.chat.ChatUpdatesResponse
 import com.animekun32.osu.enums.Scopes
 import com.animekun32.osu.models.chat.ChatChannel
 import com.animekun32.osu.models.scores.Score

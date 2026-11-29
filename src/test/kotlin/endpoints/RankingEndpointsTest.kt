@@ -1,5 +1,6 @@
 package endpoints
 
+import com.animekun32.osu.OsuApiProvider
 import com.animekun32.osu.enums.Ruleset
 import com.animekun32.osu.enums.RankingType
 import kotlinx.coroutines.test.runTest
