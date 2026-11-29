@@ -23,7 +23,7 @@ You can add OsuKDK to your project using Gradle or Maven:
 ### Gradle (Kotlin DSL)
 
 ```kotlin
-implementation("io.github.vinnih-1:osukdk:1.1.0-beta")
+com.github.anime-kun32:osu-kotlin-sdk:master-SNAPSHOT
 ```
 
 ### Maven
