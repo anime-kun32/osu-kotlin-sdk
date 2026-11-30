@@ -1,0 +1,14 @@
+package com.animekun32.enums
+
+import kotlinx.serialization.SerialName
+
+import kotlinx.serialization.Serializable
+
+@Serializable
+enum class Ruleset(val ruleset: String) {
+
+    @SerialName("osu") OSU("osu"),
+    @SerialName("mania") MANIA("mania"),
+    @SerialName("fruits") FRUITS("fruits"),
+    @SerialName("taiko") TAIKO("taiko")
+}

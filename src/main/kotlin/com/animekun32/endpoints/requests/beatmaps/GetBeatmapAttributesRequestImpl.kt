@@ -1,0 +1,33 @@
+package com.animekun32.endpoints.requests.beatmaps
+
+import com.animekun32.OsuKDK.Companion.json
+import com.animekun32.endpoints.requests.EndpointRequest
+import com.animekun32.endpoints.responses.beatmaps.BeatmapDifficultyAttributesResponse
+import com.animekun32.enums.ModLegacy
+import com.animekun32.enums.Ruleset
+import io.ktor.client.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.encodeToJsonElement
+class GetBeatmapAttributesRequestImpl(
+    val beatmapId: Int,
+    val mods: List<ModLegacy>,
+    val mode: Ruleset
+) : EndpointRequest<BeatmapDifficultyAttributesResponse> {
+
+    override fun endpoint(): String = "beatmaps/${beatmapId}/attributes"
+
+    override suspend fun request(client: HttpClient): BeatmapDifficultyAttributesResponse {
+        val body = buildJsonObject {
+            put("mods", json.encodeToJsonElement(mods))
+            put("ruleset", json.encodeToJsonElement(mode))
+        }
+        val response = client.post(this.url) {
+            contentType(ContentType.Application.Json)
+            setBody(body.toString())
+        }
+        return json.decodeFromString<BeatmapDifficultyAttributesResponse>(response.bodyAsText())
+    }
+}
