@@ -5,40 +5,61 @@
 - JDK 11 or newer
 - [Kotlin Coroutines](https://github.com/Kotlin/kotlinx.coroutines) if you use the async client (Kotlin)
 
-## Gradle (Kotlin DSL)
+## Gradle (JitPack)
+
+OsuKDK is not on Maven Central. [JitPack](https://jitpack.io) builds it straight from GitHub.
 
 ```kotlin
-implementation("com.animekun32:osukdk:1.1.0-beta")
+// settings.gradle.kts, inside dependencyResolutionManagement { repositories { ... } }
+// (or the repositories block of an older build.gradle.kts)
+maven("https://jitpack.io")
 ```
+
+```kotlin
+// app/build.gradle.kts
+implementation("com.github.anime-kun32:osu-kotlin-sdk:master-SNAPSHOT")
+```
+
+!!! tip "Pin a version"
+    `master-SNAPSHOT` always means the latest commit, and Gradle caches it for about a day (`./gradlew --refresh-dependencies` forces an update).
+    For something stable use a git tag (for example `v1.2.0-beta`) or a commit hash instead.
 
 ## Maven
 
 ```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>com.animekun32</groupId>
-    <artifactId>osukdk</artifactId>
-    <version>1.1.0-beta</version>
+    <groupId>com.github.anime-kun32</groupId>
+    <artifactId>osu-kotlin-sdk</artifactId>
+    <version>master-SNAPSHOT</version>
 </dependency>
 ```
 
-!!! warning "Which version has what?"
-    `1.1.0-beta` is the last version published to Maven Central by the original author.
-    Everything marked **1.2.0** in these docs (new endpoints, updated models) only exists
-    when you build from source or from a fork.
+## Imports
 
-## Building from a fork (JitPack)
+Every package lives under `com.animekun32`:
 
-If you use a fork that has a git tag (say `v1.2.0-beta`), [JitPack](https://jitpack.io) can build it for you:
+| Package | What's in it |
+|---|---|
+| `com.animekun32.credentials` | `Auth` |
+| `com.animekun32.enums` | `Ruleset`, `Scopes`, `Version`, `TopicPinType`, ... |
+| `com.animekun32.models.*` | `User`, `Score`, `Beatmapset`, `Mod`, ... |
+| `com.animekun32.exceptions` | the [errors](errors.md) |
+| `com.animekun32.sdk` | `OsuSDK` (async) and `OsuSDKSync` |
 
 ```kotlin
-repositories {
-    mavenCentral()
-    maven("https://jitpack.io")
-}
-
-dependencies {
-    implementation("com.github.YOUR_GITHUB_USER:osu-kotlin-sdk:v1.2.0-beta")
-}
+import com.animekun32.credentials.Auth
+import com.animekun32.enums.Ruleset
+import com.animekun32.enums.Scopes
 ```
+
+!!! info "Changed in 1.2.0"
+    Packages used to be `models`, `enums`, `credentials` and so on, with no common prefix. If you used an older version, add the `com.animekun32.` prefix to your imports.
 
 Next: [Authentication](authentication.md).

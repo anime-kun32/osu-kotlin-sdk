@@ -5,6 +5,7 @@
 Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26). Only routes that work with normal OAuth tokens are included; osu!lazer-only routes are left out (see [Not included](https://github.com/anime-kun32/osu-kotlin-sdk/blob/master/docs/guide/lazer-only.md)).
 
 ### Breaking
+- **All packages moved under `com.animekun32`**: `models.users.User` is now `com.animekun32.models.users.User`, `enums.Ruleset` is `com.animekun32.enums.Ruleset`, `credentials.Auth` is `com.animekun32.credentials.Auth`, and `OsuKDK` is `com.animekun32.OsuKDK`. Add the prefix to your imports.
 - `Mod.settings` is now a `JsonObject?` (was a fixed `Settings` class that dropped unknown settings). Typed shortcuts remain on `Mod` (`speedChange`, `adjustPitch`, `restart`, `accuracyJudgeMode`, `circleSize`, `approachRate`, `drainRate`, `overallDifficulty`); use `mod.setting("key")` for others.
 - `Score.classicTotalScore` is now `Long` (classic scores can exceed `Int`).
 - `Score.match` is now `JsonElement?` (was `String?`, but the API returns an object).
@@ -26,6 +27,11 @@ Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26). Only r
 - `ForumTopic.views`, `NewsPost.contentMarkdown`, `CommentableMeta.locked`.
 - Scopes: `FORUM_WRITE_MANAGE`, `GROUP_PERMISSIONS`, `MULTIPLAYER_WRITE_MANAGE`.
 - Offline unit tests (`ModelFixturesTest`) that decode fixtures shaped like the API docs.
+
+### Build
+- Publishes through `maven-publish` for JitPack (`jitpack.yml` builds on JDK 11 without running tests); `kotlinx-serialization-json` is now an `api` dependency.
+- `logback-classic` is test-only. It used to be a runtime dependency, which ended up inside every app using the SDK. Add your own SLF4J binding if you want logs.
+- Tests that call the real osu! API are skipped unless you run `./gradlew test -PliveTests`.
 
 ### Fixed
 - Build no longer throws an NPE when `SECRET_KEY_FILE` is unset.

@@ -20,19 +20,32 @@ This project needs to be used with Kotlin Coroutines, you can see more informati
 
 You can add OsuKDK to your project using Gradle or Maven:
 
+OsuKDK is built by [JitPack](https://jitpack.io) straight from GitHub (it is not on Maven Central).
+
 ### Gradle (Kotlin DSL)
 
 ```kotlin
-com.github.anime-kun32:osu-kotlin-sdk:master-SNAPSHOT
+// settings.gradle.kts, inside dependencyResolutionManagement { repositories { ... } }
+maven("https://jitpack.io")
+
+// app/build.gradle.kts
+implementation("com.github.anime-kun32:osu-kotlin-sdk:master-SNAPSHOT")
 ```
 
 ### Maven
 
 ```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
 <dependency>
-    <groupId>com.animekun32</groupId>
-    <artifactId>osukdk</artifactId>
-    <version>1.1.0-beta</version>
+    <groupId>com.github.anime-kun32</groupId>
+    <artifactId>osu-kotlin-sdk</artifactId>
+    <version>master-SNAPSHOT</version>
 </dependency>
 ```
 ---
@@ -40,9 +53,13 @@ com.github.anime-kun32:osu-kotlin-sdk:master-SNAPSHOT
 ## Quickstart
 
 ```kotlin
+import com.animekun32.credentials.Auth
+
 val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).createAsync()
 val user = api.getUser(21009314).also { println(it.username) }
 ```
+
+All packages are under `com.animekun32` (`com.animekun32.enums.Ruleset`, `com.animekun32.models.users.User`, ...).
 
 ## Using chat
 

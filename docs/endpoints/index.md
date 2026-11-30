@@ -5,6 +5,9 @@ Every method of the SDK, grouped the way the [official osu! API docs](https://os
 !!! info "Only routes that work with normal OAuth tokens"
     osu! has some routes that only the osu!lazer client can use. They are not in this SDK; see [Not included (lazer-only)](../guide/lazer-only.md).
 
+!!! tip "Imports"
+    Types such as `Ruleset` and `User` live under `com.animekun32.*`. See [Installation](../guide/installation.md#imports) for the package list.
+
 ## Find a method by task
 
 | I want to... | Method |

@@ -41,6 +41,9 @@ Let your activity receive that redirect:
 ## 1. Send the user to osu!
 
 ```kotlin
+import com.animekun32.credentials.Auth
+import com.animekun32.enums.Scopes
+
 val auth = Auth(CLIENT_ID, CLIENT_SECRET, redirectUri = "yourapp://oauth").apply {
     scopes = listOf(Scopes.PUBLIC, Scopes.IDENTIFY, Scopes.FRIENDS_READ)
 }
@@ -97,4 +100,4 @@ When the access token expires (about every 24 hours), the SDK refreshes it with 
 - **The client secret is inside your APK.** Someone can extract it. That's fine for a personal app. If you publish widely, do the code exchange on a small server you control.
 - **Public data only?** You can skip all of the above and use `Auth(CLIENT_ID, CLIENT_SECRET).createAsync()`.
 - **Release builds:** if decoding crashes only in minified builds, add keep rules for the SDK's packages (`models`, `enums`, `events`, `endpoints.responses`).
-- **Logging:** the SDK logs through SLF4J. Without a binding you may see a one-time "no provider" warning; it is harmless.
+- **Logging:** the SDK logs through SLF4J and no longer ships a logging backend. Without one you may see a one-time "no provider" warning (harmless). To see the logs, add an SLF4J binding of your choice.

@@ -5,6 +5,8 @@ A Kotlin wrapper for the [osu! API v2](https://osu.ppy.sh/docs/index.html). It h
 ## Quick start
 
 ```kotlin
+import com.animekun32.credentials.Auth
+
 val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).createAsync()
 
 val user = api.getUser(21009314)

@@ -1,5 +1,8 @@
 # Authentication
 
+!!! tip "Imports"
+    `Auth`, `Scopes` and the other types used below are in `com.animekun32.*`; see [Installation](installation.md#imports).
+
 ## 1. Create an OAuth application
 
 Go to your [osu! account settings](https://osu.ppy.sh/home/account/edit#oauth) and create an OAuth application. You get a **client ID** (a number) and a **client secret**.
