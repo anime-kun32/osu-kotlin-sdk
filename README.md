@@ -6,6 +6,8 @@
 
 A Kotlin wrapper for the osu! v2 API designed to simplify integration with the official osu! API endpoints.
 
+> **Note:** I'm not the original author of this project. The original SDK was created by [Vinnih](https://github.com/Vinnih-1/osu-kotlin-sdk) and is no longer maintained, so I'm continuing to maintain it in this fork. Full credit for the original work goes to them.
+
 This project needs to be used with Kotlin Coroutines, you can see more information [here](https://github.com/Kotlin/kotlinx.coroutines).
 
 ---
