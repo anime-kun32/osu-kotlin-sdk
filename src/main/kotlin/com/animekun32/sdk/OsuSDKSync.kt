@@ -40,6 +40,8 @@ import com.animekun32.models.forums.ForumPost
 import com.animekun32.models.forums.ForumTopic
 import com.animekun32.models.home.Search
 import com.animekun32.models.multiplayer.MultiplayerScores
+import com.animekun32.models.multiplayer.DailyChallenge
+import com.animekun32.models.multiplayer.RoomLeaderboard
 import com.animekun32.models.multiplayer.Room
 import com.animekun32.models.news.NewsPost
 import com.animekun32.models.rankings.Rankings
@@ -848,16 +850,18 @@ interface OsuSDKSync {
      *  @param mode (Optional) Filter mode; active (default), all, ended, participated, owned.
      *  @param seasonId (Optional) Season ID to return Rooms from.
      *  @param sort (Optional) Sort order; ended, created.
-     *  @param limit (Optional) playlists (default) or realtime.
+     *  @param typeGroup (Optional) playlists (default) or realtime.
+     *  @param category (Optional) normal, spotlight, featured_artist or daily_challenge. Not in the official docs; it comes from the osu-web source.
      *
-     *  implements endpoint: https://osu.ppy.sh/docs/index.html#get-match
+     *  implements endpoint: https://osu.ppy.sh/docs/index.html#get-multiplayer-rooms
      */
     fun getMultiplayerRooms(
         limit: Int? = null,
         mode: String? = "active",
         seasonId: String? = null,
         sort: String? = null,
-        typeGroup: String? = "playlists"
+        typeGroup: String? = "playlists",
+        category: String? = null
     ): List<Room>
 
     /**
@@ -1061,4 +1065,52 @@ interface OsuSDKSync {
      *  implements endpoint: https://osu.ppy.sh/docs/index.html#pin-topic
      */
     fun pinTopic(topicId: Int, pin: TopicPinType)
+
+    /**
+     *  Get Room
+     *
+     *  Returns one multiplayer room, including its playlist.
+     *
+     *  @param roomId The id of the room.
+     *
+     *  Not in the official docs; behavior taken from the osu-web source (needs the public scope).
+     */
+    fun getRoom(roomId: Int): Room
+
+    /**
+     *  Get Room Leaderboard
+     *
+     *  Returns the leaderboard of a room, best first.
+     *
+     *  @param roomId The id of the room.
+     *  @param limit (Optional) Number of rows, 1 to 50.
+     *  @param page (Optional) Page of rows.
+     *
+     *  Not in the official docs; behavior taken from the osu-web source (needs the public scope).
+     */
+    fun getRoomLeaderboard(roomId: Int, limit: Int? = null, page: Int? = null): RoomLeaderboard
+
+    /**
+     *  Get Daily Challenge
+     *
+     *  Returns the current daily challenge, or the one of a given day, or null if there is none.
+     *
+     *  @param date (Optional) A UTC date like 2026-12-01. The current challenge if omitted. Only about the last 500 days can be found.
+     *  @param withLeaderboard (Optional) Also load the challenge's leaderboard.
+     *  @param leaderboardLimit (Optional) Number of leaderboard rows (1 to 50).
+     *
+     *  Built on GET rooms with category=daily_challenge. Between two challenges (a few minutes after midnight UTC) the latest one is returned, already ended.
+     */
+    fun getDailyChallenge(date: String? = null, withLeaderboard: Boolean = false, leaderboardLimit: Int? = null): DailyChallenge?
+
+    /**
+     *  Get Daily Challenges
+     *
+     *  Returns the most recent daily challenges, newest first.
+     *
+     *  @param limit (Optional) Number of challenges (1 to 500).
+     *
+     *  Built on GET rooms with category=daily_challenge.
+     */
+    fun getDailyChallenges(limit: Int = 30): List<DailyChallenge>
 }

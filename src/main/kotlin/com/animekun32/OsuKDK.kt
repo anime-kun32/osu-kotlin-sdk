@@ -23,6 +23,10 @@ import com.animekun32.endpoints.requests.matches.GetMatchRequestImpl
 import com.animekun32.endpoints.requests.matches.GetMatchesListingRequestImpl
 import com.animekun32.endpoints.requests.multiplayer.GetMultiplayerRoomsRequestImpl
 import com.animekun32.endpoints.requests.multiplayer.GetMultiplayerScoresRequestImpl
+import com.animekun32.endpoints.requests.multiplayer.GetDailyChallengeRequestImpl
+import com.animekun32.endpoints.requests.multiplayer.GetDailyChallengesRequestImpl
+import com.animekun32.endpoints.requests.multiplayer.GetRoomLeaderboardRequestImpl
+import com.animekun32.endpoints.requests.multiplayer.GetRoomRequestImpl
 import com.animekun32.endpoints.requests.news.GetNewsListingRequestImpl
 import com.animekun32.endpoints.requests.news.GetNewsPostRequestImpl
 import com.animekun32.endpoints.requests.oauth_tokens.RevokeTokenRequestImpl
@@ -244,12 +248,8 @@ class OsuKDK(private val client: HttpClient) : OsuSDK {
     override suspend fun getMatch(matchId: Long, before: Int?, after: Int?, limit: Int?) = GetMatchRequestImpl(matchId, before, after, limit).request(client)
 
     override suspend fun getMultiplayerRooms(
-        limit: Int?,
-        mode: String?,
-        seasonId: String?,
-        sort: String?,
-        typeGroup: String?
-    ) = GetMultiplayerRoomsRequestImpl(limit, mode, seasonId, sort, typeGroup).request(client)
+        limit: Int?, mode: String?, seasonId: String?, sort: String?, typeGroup: String?, category: String?
+    ) = GetMultiplayerRoomsRequestImpl(limit, mode, seasonId, sort, typeGroup, category).request(client)
 
     override suspend fun getMultiplayerScores(
         roomId: Int,
@@ -297,4 +297,12 @@ class OsuKDK(private val client: HttpClient) : OsuSDK {
     override suspend fun lockTopic(topicId: Int, lock: Boolean) = LockTopicRequestImpl(topicId, lock).request(client)
 
     override suspend fun pinTopic(topicId: Int, pin: TopicPinType) = PinTopicRequestImpl(topicId, pin).request(client)
+
+    override suspend fun getRoom(roomId: Int) = GetRoomRequestImpl(roomId).request(client)
+
+    override suspend fun getRoomLeaderboard(roomId: Int, limit: Int?, page: Int?) = GetRoomLeaderboardRequestImpl(roomId, limit, page).request(client)
+
+    override suspend fun getDailyChallenge(date: String?, withLeaderboard: Boolean, leaderboardLimit: Int?) = GetDailyChallengeRequestImpl(date, withLeaderboard, leaderboardLimit).request(client)
+
+    override suspend fun getDailyChallenges(limit: Int) = GetDailyChallengesRequestImpl(limit).request(client)
 }
