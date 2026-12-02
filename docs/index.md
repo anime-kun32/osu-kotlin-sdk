@@ -25,6 +25,7 @@ That's it for public data. You only need extra setup for things that act *as a u
 | Use it in an Android app | [Android](guide/android.md) |
 | Send and receive chat messages | [Using chat](guide/chat.md) |
 | Page through big result lists | [Pagination](guide/pagination.md) |
+| Show the osu! Daily Challenge and its end time | [Daily Challenge](guide/daily-challenge.md) |
 | Understand the returned objects | [Working with models](guide/models.md) |
 | Handle failures and rate limits | [Errors](guide/errors.md) |
 | Find a specific method | [Endpoints overview](endpoints/index.md) |

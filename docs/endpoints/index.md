@@ -23,6 +23,7 @@ Every method of the SDK, grouped the way the [official osu! API docs](https://os
 | Read a channel's messages | [`getChannelMessages`](chat.md#get-channel-messages) |
 | Get the leaderboards | [`getRanking`](ranking.md#get-ranking) |
 | Look up a team | [`getTeam`](teams.md#get-team) |
+| Get today's daily challenge and when it ends | [`getDailyChallenge`](multiplayer.md#get-daily-challenge) |
 | Lock a forum topic | [`lockTopic`](forums.md#lock-topic) |
 
 ## All areas
@@ -42,7 +43,7 @@ Every method of the SDK, grouped the way the [official osu! API docs](https://os
 | [Forums](forums.md) | Forum listings, topics and posts. Writing needs `forum.write`; locking and pinning topics needs `forum.write_manage`. | 10 |
 | [Search](search.md) | Site-wide search for users and wiki pages. | 1 |
 | [Matches](matches.md) | Legacy multiplayer match history. | 2 |
-| [Multiplayer](multiplayer.md) | Playlist (multiplayer) rooms and their scores. | 2 |
+| [Multiplayer](multiplayer.md) | Playlist (multiplayer) rooms, their leaderboards and scores, and the daily challenge. | 6 |
 | [News](news.md) | The news listing and individual news posts. | 2 |
 | [OAuth Tokens](oauth-tokens.md) | Manage the token the client is currently using. | 1 |
 | [Ranking](ranking.md) | Performance, score and kudosu rankings, and spotlights. | 3 |

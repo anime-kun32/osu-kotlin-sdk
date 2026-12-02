@@ -90,6 +90,9 @@ Synced with the osu-web API docs up to November 2026. Only routes that work with
 | `chatKeepalive(historySince, since)` | [Chat Keepalive](https://osu.ppy.sh/docs/index.html#chat-keepalive) | Call periodically to avoid chat timeout |
 | `getChatUpdates(historySince, since, includes)` | [Get Updates](https://osu.ppy.sh/docs/index.html#get-updates) | Channels + silences |
 | `markChannelAsRead(channelId, messageId)` | [Mark Channel as Read](https://osu.ppy.sh/docs/index.html#mark-channel-as-read) | Marker can't move backwards |
+| `getDailyChallenge(date, withLeaderboard, leaderboardLimit)` | Built on [Get Multiplayer Rooms](https://osu.ppy.sh/docs/index.html#get-multiplayer-rooms) | Today's (or a past) Daily Challenge with its date, end time, beatmap and leaderboard. See the [guide](docs/guide/daily-challenge.md) |
+| `getDailyChallenges(limit)` | Built on [Get Multiplayer Rooms](https://osu.ppy.sh/docs/index.html#get-multiplayer-rooms) | The most recent Daily Challenges |
+| `getRoom(roomId)`, `getRoomLeaderboard(roomId, limit, page)` | Not in the official docs | Taken from the osu-web source |
 
 ```kotlin
 val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).createAsync()

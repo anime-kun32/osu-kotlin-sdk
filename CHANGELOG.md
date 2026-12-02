@@ -5,6 +5,7 @@
 Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26). Only routes that work with normal OAuth tokens are included; osu!lazer-only routes are left out (see [Not included](https://github.com/anime-kun32/osu-kotlin-sdk/blob/master/docs/guide/lazer-only.md)).
 
 ### Breaking
+- `Room`: `participantsCount` is now `participantCount`. The old name never matched the API field `participant_count`, so it was always `null`. `startsAt`, `endsAt`, `channelId`, `currentPlaylistItem`, `difficultyRange`, `host`, `playlistItemStats` and `recentParticipants` are now nullable, because osu! leaves some of them out on some endpoints. `Room.CurrentPlaylistItem` is replaced by `PlaylistItem` (and `playlistOrder` is an `Int?`).
 - **All packages moved under `com.animekun32`**: `models.users.User` is now `com.animekun32.models.users.User`, `enums.Ruleset` is `com.animekun32.enums.Ruleset`, `credentials.Auth` is `com.animekun32.credentials.Auth`, and `OsuKDK` is `com.animekun32.OsuKDK`. Add the prefix to your imports.
 - `Mod.settings` is now a `JsonObject?` (was a fixed `Settings` class that dropped unknown settings). Typed shortcuts remain on `Mod` (`speedChange`, `adjustPitch`, `restart`, `accuracyJudgeMode`, `circleSize`, `approachRate`, `drainRate`, `overallDifficulty`); use `mod.setting("key")` for others.
 - `Score.classicTotalScore` is now `Long` (classic scores can exceed `Int`).
@@ -15,6 +16,8 @@ Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26). Only r
 - `searchBeatmapset` gained filter parameters after `cursorString`. Calls using only `cursorString` still work.
 
 ### Added
+- **Daily Challenge**: `getDailyChallenge(date, withLeaderboard, leaderboardLimit)` and `getDailyChallenges(limit)` return a `DailyChallenge` with its date, `startsAt`/`endsAt`, `timeRemaining()`, `isActive()`, beatmap info and optional leaderboard. They download only the daily challenge room (`category=daily_challenge`).
+- `getRoom(roomId)` and `getRoomLeaderboard(roomId, limit, page)`; `getMultiplayerRooms` has a `category` filter. New models `PlaylistItem`, `UserScoreAggregate`, `RoomLeaderboard`. These endpoints are not in the official docs; they come from the osu-web source.
 - Endpoints: `lookupBeatmap`, `getTeam`, `lockTopic`, `pinTopic`, `chatKeepalive`, `getChatUpdates`, `markChannelAsRead` (async and sync).
 - `searchBeatmapset` filters: `query`, `mode`, `status`, `genre`, `language`, `extra`, `general`, `nsfw`, `played`, `ranks`, `sort`. These are not in the official docs; they come from the osu-web source.
 - `Auth`: `authorizationUrl()`, `authorizationCode` and `onTokens`, so login works where the built-in desktop browser flow can't run (Android). Refreshing now uses the refresh token instead of repeating the browser login.

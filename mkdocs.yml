@@ -11,6 +11,7 @@ nav:
       - Android: guide/android.md
       - Using chat: guide/chat.md
       - Pagination: guide/pagination.md
+      - Daily Challenge: guide/daily-challenge.md
       - Working with models: guide/models.md
       - Errors: guide/errors.md
       - Not included (lazer-only): guide/lazer-only.md
