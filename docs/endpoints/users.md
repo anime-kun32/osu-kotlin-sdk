@@ -1,6 +1,6 @@
 # Users
 
-Profiles, user scores, beatmaps, kudosu and activity, plus your own data and friends.
+Profiles, user scores, beatmaps, kudosu, activity and medals, plus your own data and friends.
 
 !!! tip
     Signatures are shown in their async (`suspend`) form. For the sync client, drop `suspend`; see [Async & sync](../guide/async-and-sync.md).
@@ -16,6 +16,7 @@ Profiles, user scores, beatmaps, kudosu and activity, plus your own data and fri
 | [`searchBeatmapsPassed`](#search-beatmaps-passed) | Searches for the Beatmaps a User has passed by Beatmapset. |
 | [`getOwnData`](#get-own-data) | Similar to Get User but with authenticated user (token owner) as user id. |
 | [`getFriends`](#get-friends) | Returns a list of all your friends. |
+| [`getUserMedals`](#get-user-medals) | Returns the medals a user has earned, newest first, matched against a medal list you provide. *(new in 1.2.0)* |
 
 ---
 
@@ -166,3 +167,19 @@ Implements endpoint: [https://osu.ppy.sh/docs/index.html#get-apiv2friends](https
 **Requires:** FRIENDS_READ scope
 
 No parameters.
+
+## Get User Medals
+
+```kotlin
+suspend fun getUserMedals(user: String, catalog: MedalCatalog, mode: Ruleset = Ruleset.OSU): List<UserMedal>
+```
+
+Returns the medals a user has earned, newest first, matched against a medal list you provide. Each `UserMedal` has the `medal` and `achievedAt`. See the [Medals guide](../guide/medals.md) for how to get the list, because osu!'s API has none.
+
+Built on [Get User](#get-user): the earned medals come with the user. Medals missing from your list are skipped; use `MedalCatalog.unknownFor(user)` to notice an outdated list. *(new in 1.2.0)*
+
+| Attribute | Description |
+|---|---|
+| user | Id or @-prefixed username of the user. |
+| catalog | The list of all medals. See `MedalCatalog.fromJson`. |
+| mode | (Optional) osu mode will be used if not specified. |

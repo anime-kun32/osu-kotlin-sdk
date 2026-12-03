@@ -24,6 +24,7 @@ import com.animekun32.endpoints.requests.matches.GetMatchesListingRequestImpl
 import com.animekun32.endpoints.requests.multiplayer.GetMultiplayerRoomsRequestImpl
 import com.animekun32.endpoints.requests.multiplayer.GetMultiplayerScoresRequestImpl
 import com.animekun32.endpoints.requests.multiplayer.GetDailyChallengeRequestImpl
+import com.animekun32.models.medals.MedalCatalog
 import com.animekun32.endpoints.requests.multiplayer.GetDailyChallengesRequestImpl
 import com.animekun32.endpoints.requests.multiplayer.GetRoomLeaderboardRequestImpl
 import com.animekun32.endpoints.requests.multiplayer.GetRoomRequestImpl
@@ -305,4 +306,6 @@ class OsuKDK(private val client: HttpClient) : OsuSDK {
     override suspend fun getDailyChallenge(date: String?, withLeaderboard: Boolean, leaderboardLimit: Int?) = GetDailyChallengeRequestImpl(date, withLeaderboard, leaderboardLimit).request(client)
 
     override suspend fun getDailyChallenges(limit: Int) = GetDailyChallengesRequestImpl(limit).request(client)
+
+    override suspend fun getUserMedals(user: String, catalog: MedalCatalog, mode: Ruleset) = catalog.achievedBy(getUser(user, mode))
 }

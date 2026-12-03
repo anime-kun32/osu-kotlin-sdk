@@ -16,6 +16,7 @@ Synced with osu-web API docs (changes between 2025-09-18 and 2026-11-26). Only r
 - `searchBeatmapset` gained filter parameters after `cursorString`. Calls using only `cursorString` still work.
 
 ### Added
+- **Medals**: `MedalCatalog` (load the list of all medals from a one-time JSON export, then look them up, group them, and see what a user earned, is missing, or how far along they are), the `Medal`, `UserMedal` and `MedalProgress` models, and `getUserMedals(user, catalog)`. The osu! API only returns a user's earned medals, not the medal list, so the list is provided by you (see the Medals guide).
 - **Daily Challenge**: `getDailyChallenge(date, withLeaderboard, leaderboardLimit)` and `getDailyChallenges(limit)` return a `DailyChallenge` with its date, `startsAt`/`endsAt`, `timeRemaining()`, `isActive()`, beatmap info and optional leaderboard. They download only the daily challenge room (`category=daily_challenge`).
 - `getRoom(roomId)` and `getRoomLeaderboard(roomId, limit, page)`; `getMultiplayerRooms` has a `category` filter. New models `PlaylistItem`, `UserScoreAggregate`, `RoomLeaderboard`. These endpoints are not in the official docs; they come from the osu-web source.
 - Endpoints: `lookupBeatmap`, `getTeam`, `lockTopic`, `pinTopic`, `chatKeepalive`, `getChatUpdates`, `markChannelAsRead` (async and sync).

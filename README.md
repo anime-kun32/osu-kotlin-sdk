@@ -93,6 +93,7 @@ Synced with the osu-web API docs up to November 2026. Only routes that work with
 | `getDailyChallenge(date, withLeaderboard, leaderboardLimit)` | Built on [Get Multiplayer Rooms](https://osu.ppy.sh/docs/index.html#get-multiplayer-rooms) | Today's (or a past) Daily Challenge with its date, end time, beatmap and leaderboard. See the [guide](docs/guide/daily-challenge.md) |
 | `getDailyChallenges(limit)` | Built on [Get Multiplayer Rooms](https://osu.ppy.sh/docs/index.html#get-multiplayer-rooms) | The most recent Daily Challenges |
 | `getRoom(roomId)`, `getRoomLeaderboard(roomId, limit, page)` | Not in the official docs | Taken from the osu-web source |
+| `getUserMedals(user, catalog)` and `MedalCatalog` | Built on [Get User](https://osu.ppy.sh/docs/index.html#get-user) | A user's earned medals matched with the medal list. osu!'s API has no medal list, so you export it once; see the [guide](docs/guide/medals.md) |
 
 ```kotlin
 val api = Auth(YOUR_CLIENT_ID, YOUR_CLIENT_SECRET).createAsync()

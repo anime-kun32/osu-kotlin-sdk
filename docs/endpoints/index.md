@@ -23,6 +23,7 @@ Every method of the SDK, grouped the way the [official osu! API docs](https://os
 | Read a channel's messages | [`getChannelMessages`](chat.md#get-channel-messages) |
 | Get the leaderboards | [`getRanking`](ranking.md#get-ranking) |
 | Look up a team | [`getTeam`](teams.md#get-team) |
+| Get a user's earned medals | [`getUserMedals`](users.md#get-user-medals) |
 | Get today's daily challenge and when it ends | [`getDailyChallenge`](multiplayer.md#get-daily-challenge) |
 | Lock a forum topic | [`lockTopic`](forums.md#lock-topic) |
 
@@ -36,7 +37,7 @@ Every method of the SDK, grouped the way the [official osu! API docs](https://os
 | [Beatmapsets](beatmapsets.md) | Search for and fetch beatmapsets and their events. | 3 |
 | [Changelog](changelog.md) | osu! release builds and the changelog listing. | 3 |
 | [Scores](scores.md) | Download scores and list recent scores. | 2 |
-| [Users](users.md) | Profiles, user scores, beatmaps, kudosu and activity, plus your own data and friends. | 9 |
+| [Users](users.md) | Profiles, user scores, beatmaps, kudosu, activity and medals, plus your own data and friends. | 10 |
 | [Comments](comments.md) | Read comments on osu! content. | 2 |
 | [Chat](chat.md) | Send and receive messages and manage channels. Needs chat scopes; see [Using chat](../guide/chat.md). | 10 |
 | [Events](events.md) | The site-wide events feed. | 1 |

@@ -41,6 +41,8 @@ import com.animekun32.models.forums.ForumTopic
 import com.animekun32.models.home.Search
 import com.animekun32.models.multiplayer.MultiplayerScores
 import com.animekun32.models.multiplayer.DailyChallenge
+import com.animekun32.models.medals.MedalCatalog
+import com.animekun32.models.medals.UserMedal
 import com.animekun32.models.multiplayer.RoomLeaderboard
 import com.animekun32.models.multiplayer.Room
 import com.animekun32.models.news.NewsPost
@@ -1113,4 +1115,17 @@ interface OsuSDKSync {
      *  Built on GET rooms with category=daily_challenge.
      */
     fun getDailyChallenges(limit: Int = 30): List<DailyChallenge>
+
+    /**
+     *  Get User Medals
+     *
+     *  Returns the medals a user has earned, newest first, matched against a medal list you provide.
+     *
+     *  @param user Id or @-prefixed username of the user.
+     *  @param catalog The list of all medals. osu! has no endpoint for it; see MedalCatalog.fromJson.
+     *  @param mode (Optional) osu mode will be used if not specified.
+     *
+     *  Built on Get User (the earned medals come with the user). Medals missing from the catalog are skipped; use MedalCatalog.unknownFor to detect an outdated list.
+     */
+    fun getUserMedals(user: String, catalog: MedalCatalog, mode: Ruleset = Ruleset.OSU): List<UserMedal>
 }
